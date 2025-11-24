@@ -4,8 +4,10 @@ import { Tooltip } from "react-tooltip";
 import { dockApps } from "#constants/index.js";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
+import useWindowsStore from "#store/window.js";
 
 const Dock = () => {
+  const { openWindow, closeWindow, windows } = useWindowsStore();
   const dockRef = useRef(null);
   useGSAP(() => {
     const dock = dockRef.current;
@@ -55,7 +57,18 @@ const Dock = () => {
   }, []);
 
   const toggleApp = (app) => {
-    //TODO: Implement Open Window Logic
+    if (!app.canOpen) return;
+
+    const window = windows[app.id];
+    if (!window) {
+      console.error(`Window ${app.id} not found`);
+      return;
+    }
+    if (window.isOpen) {
+      closeWindow(app.id);
+    } else {
+      openWindow(app.id);
+    }
   };
 
   return (
