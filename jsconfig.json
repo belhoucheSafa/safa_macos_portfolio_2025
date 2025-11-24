@@ -1,0 +1,9 @@
+{
+    "compilorOptions" : {
+        "baseUrl":"." ,
+        "paths" : {
+            "#*" : ["src/*"]
+        }
+    } , 
+    "include" : ["src"]
+}
